@@ -1,0 +1,15 @@
+{
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 300
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index"
+    }
+  ],
+  "buildCommand": "pip install -q --target /tmp/onb-deps -r requirements.txt && PYTHONPATH=/tmp/onb-deps python scripts/build_onboarding.py && PYTHONPATH=/tmp/onb-deps python scripts/ensure_admin.py && mkdir -p public && printf 'bayan-backend v2.2.0' > public/build-info.txt",
+  "outputDirectory": "public"
+}
